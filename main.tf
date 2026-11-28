@@ -45,7 +45,7 @@ resource "aws_instance" "web" {
   get_password_data                    = false
   hibernation                          = false
   host_id                              = ""
-  iam_instance_profile                 = ""
+  iam_instance_profile                 = aws_iam_instance_profile.ssm_ec2.name
   instance_initiated_shutdown_behavior = "stop"
   instance_type                        = "t3.micro"
   key_name                             = ""
